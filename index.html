@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bisma ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:white;
+width:100%;
+max-width:600px;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1{
+color:#ff4081;
+margin-bottom:20px;
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.option{
+display:block;
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#ffe4ec;
+font-size:16px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#ffb6c1;
+}
+
+#nextBtn{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#ff4081;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+#result{
+display:none;
+}
+
+.score{
+font-size:24px;
+color:#ff4081;
+margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="quiz">
+<h1>🎂 Birthday Quiz For Bisma ❤️</h1>
+
+<div class="question" id="question"></div>
+
+<div id="options"></div>
+
+<button id="nextBtn">Next ➜</button>
+</div>
+
+<div id="result">
+<h1>🎉 Happy Birthday Bisma 🎉</h1>
+
+<div class="score" id="score"></div>
+
+<p style="font-size:18px;line-height:1.8;">
+❤️ Chahe tumhara score kuch bhi ho, tum meri zindagi ki sabse khoobsurat khushi ho.<br><br>
+
+💕 Tumhari muskurahat meri duniya roshan kar deti hai aur tumhara saath meri sabse badi taqat hai.<br><br>
+
+🌹 Bisma, main dua karta hoon ki tumhari zindagi hamesha khushiyon, mohabbat aur kamyabi se bhari rahe.<br><br>
+
+❤️ Tum meri favourite hello aur meri sabse mushkil goodbye ho. ❤️<br><br>
+
+♾️ I Love You Forever & Always ♾️
+</p>
+</div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+question: "Mera favourite color kya hai?",
+options: ["Red","Blue","Black"],
+answer: "Black"
+},
+
+{
+question: 'Hamari chat me sabse pehle "I Love You" kisne bola tha?',
+options: ["Maine ❤️","Tumne 😘","Dono ne ek saath 😂"],
+answer: "Maine ❤️"
+},
+
+{
+question: "Meri favourite food kya hai?",
+options: ["Pizza","Biryani","Burger"],
+answer: "Biryani"
+},
+
+{
+question: "Mere din ka sabse accha hissa kya hota hai?",
+options: ["Tumse baat karna ❤️","Sona 😴","TV dekhna 📺"],
+answer: "Tumse baat karna ❤️"
+},
+
+{
+question: "Main tumse kitna pyaar karta hoon?",
+options: ["Thoda sa","Bahut zyada","Infinity ♾️❤️"],
+answer: "Infinity ♾️❤️"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = "";
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion(){
+
+let q = quizData[currentQuestion];
+
+questionEl.innerText = q.question;
+
+optionsEl.innerHTML = "";
+
+q.options.forEach(option => {
+
+let btn = document.createElement("button");
+
+btn.innerText = option;
+btn.classList.add("option");
+
+btn.onclick = () => {
+
+selectedAnswer = option;
+
+document.querySelectorAll(".option").forEach(b=>{
+b.style.background="#ffe4ec";
+});
+
+btn.style.background="#ff9eb5";
+
+};
+
+optionsEl.appendChild(btn);
+
+});
+
+}
+
+nextBtn.addEventListener("click",()=>{
+
+if(selectedAnswer === ""){
+alert("Pehle answer select karo ❤️");
+return;
+}
+
+if(selectedAnswer === quizData[currentQuestion].answer){
+score++;
+}
+
+selectedAnswer = "";
+currentQuestion++;
+
+if(currentQuestion < quizData.length){
+
+loadQuestion();
+
+}else{
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+document.getElementById("score").innerHTML =
+`🎯 Your Score: ${score} / ${quizData.length}`;
+
+}
+
+});
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
